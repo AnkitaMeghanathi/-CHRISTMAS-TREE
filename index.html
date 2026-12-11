@@ -4,11 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#030605" />
-  <title>Christmas Dream — Cinematic Reel</title>
+  <title>Christmas Dream — 3-Second Cinematic Reveal</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23030605'/%3E%3Cpath d='M16 4l2.7 7.6L26 12l-5.7 4.6L22 24l-6-4.2L10 24l1.7-7.4L6 12l7.3-.4z' fill='%23d8b879'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  </noscript>
   <link rel="stylesheet" href="./css/style.css" />
   <script type="importmap">
     {
@@ -27,37 +32,22 @@
     <div class="safe-scrim-top"></div>
     <div class="safe-scrim-bottom"></div>
 
-    <!-- 5-Scene Staged Luxury Typography (Safe Areas Only) -->
+    <!-- Staged Luxury Typography (Appears after reveal begins, Safe Areas Only) -->
     <div class="story-layer" aria-live="polite">
-      <!-- Scene 1: Opening -->
       <div class="title-card card-top" id="card1">
         <div class="word-sparkles" aria-hidden="true"></div>
         <p class="opening-kicker">IT'S THE MOST WONDERFUL TIME OF THE YEAR</p>
       </div>
 
-      <!-- Scene 2: Approach -->
       <div class="title-card card-bottom" id="card2">
         <div class="word-sparkles" aria-hidden="true"></div>
         <h2 class="luxury-heading">Let the <em>Magic Begin</em></h2>
       </div>
 
-      <!-- Scene 3: Illumination (letter-by-letter reveal) -->
-      <div class="title-card card-bottom" id="card3">
-        <div class="word-sparkles" aria-hidden="true"></div>
-        <p class="letter-reveal" id="sparkleLine" data-text="SPARKLE • SHINE • BELIEVE"></p>
-      </div>
-
-      <!-- Scene 4: Rotation -->
-      <div class="title-card card-bottom" id="card4">
-        <div class="word-sparkles" aria-hidden="true"></div>
-        <h2 class="dreams-heading">Where Dreams Meet<br><em>Christmas Magic</em></h2>
-      </div>
-
-      <!-- Scene 5: Final Grand View -->
-      <div class="title-card card-finale" id="card5">
+      <div class="title-card card-finale" id="card3">
         <div class="word-sparkles" aria-hidden="true"></div>
         <h1 class="finale-title">MERRY CHRISTMAS</h1>
-        <p class="finale-subtitle">May your world be filled with love, light &amp; endless wonder.</p>
+        <p class="finale-subtitle">May your world sparkle with love, joy &amp; magic.</p>
       </div>
     </div>
 
@@ -73,7 +63,8 @@
       <span class="music-glyph" aria-hidden="true">♫</span>
     </button>
 
-    <div id="veil" class="veil"></div>
+    <!-- Minimal preparation veil hidden immediately once WebGL frame 0 is ready -->
+    <div id="veil" class="veil" aria-hidden="true"><span class="veil-dot">✦</span></div>
   </main>
 
   <script type="module" src="./js/main.js"></script>

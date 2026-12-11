@@ -61,6 +61,33 @@ canvas {
   pointer-events: none;
 }
 
+.veil {
+  z-index: 12;
+  background: #030605;
+  display: grid;
+  place-items: center;
+  opacity: 1;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.veil.clear {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.veil-dot {
+  font-size: clamp(18px, 3cqw, 32px);
+  color: rgba(223, 192, 124, 0.72);
+  animation: veilPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes veilPulse {
+  50% {
+    opacity: 0.25;
+    transform: scale(0.86);
+  }
+}
+
 .grain {
   z-index: 2;
   opacity: 0.08;
@@ -115,9 +142,9 @@ canvas {
   right: 7%;
   text-align: center;
   opacity: 0;
-  transform: translateY(2.2cqw);
-  transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(2cqw);
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .title-card.is-active {
@@ -127,12 +154,12 @@ canvas {
 
 .title-card.is-leaving {
   opacity: 0;
-  transform: translateY(-1.6cqw);
-  transition: opacity 0.9s ease, transform 0.9s ease;
+  transform: translateY(-1.4cqw);
+  transition: opacity 0.55s ease, transform 0.55s ease;
 }
 
 .card-top {
-  top: 8.2%;
+  top: 4.6%;
 }
 
 .card-bottom {
@@ -335,16 +362,4 @@ canvas {
   50% {
     box-shadow: 0 0 28px rgba(223, 192, 124, 0.52);
   }
-}
-
-.veil {
-  z-index: 12;
-  background: #030605;
-  opacity: 1;
-  transition: opacity 0.9s ease;
-}
-
-.veil.clear {
-  opacity: 0;
-  visibility: hidden;
 }
